@@ -1,0 +1,105 @@
+Verification completed on 2026-12-29
+- npm dependencies installed and lockfile created.
+- TypeScript checks passed and optimized Next.js build passed.
+- Current production dependency audit: 0 critical, 0 high, 6 moderate
+  (transitive Drizzle/esbuild-kit development tooling advisory). Do not run a
+  development server publicly; monitor upstream patched releases.
+- PostgreSQL migration SQL applied to isolated PGlite; 13 tables created in
+  dedicated uploadsift schema. Real Supabase connectivity/migration not tested.
+- Synthetic admin account successfully authenticated through Payload local API.
+- Real CMS sample image and draft post created on local SQLite. Anonymous draft
+  reads and unauthenticated creates blocked. Published post became visible.
+- After a production build restart, post/cover persisted. Public browser
+  loaded the 400 x 240 synthetic cover with its actual internal media URL.
+- Browser tested working image compressor: 641.07 KB -> 48.94 KB at 50 KB limit.
+- Browser tested the FPSC checker: rejects over-limit example correctly.
+- Separate local database backup contains the published test post; independent
+  media backup verified by SHA-256. Production Supabase backup/restore remains
+  a staging acceptance test.
+- All local QA credentials, database files, test images, and .next build
+  artifacts excluded from this ZIP. No actual Hostinger account access,
+  public domain registration, production deploy, or AdSense application.
+
+2026-12-30 — v1.0.1 Hostinger build compatibility
+- Default npm run build now runs init.mjs before next build. The previous
+  build:hostinger script remains an alias. No schema or application changes.
+- Default npm run build completed on Node 24.24.0 with local SQLite and
+  ALLOW_LOCAL_SQLITE=true. Initialization ran before the optimized build.
+- Fresh disposable SQLite initialization created the initial administrator.
+- With a postgres URL and required S3 bucket missing, the default build
+  stopped before Next.js with a nonzero exit (fail closed).
+- Real Hostinger/Supabase connection and production migration still need
+  to be verified by the owner's redeployment. Do not use local SQLite there.
+
+2026-12-30 — v1.0.2 image preview and simplified controls
+- Default production build (local SQLite verification only) passed.
+- Browser tested actual uploaded demo JPEG, instant original image preview
+  before compression, filename/size/dimensions, and image replace/remove.
+- A 579.13 KB demo JPEG compressed to 48.285 KB under a 50 KB limit;
+  before/after and downloadable Blob matched. Advanced WebP and fixed
+  300 x 300 dimensions also passed.
+- Tested an invalid fake image, sample image, replacement, responsive
+  390 px layout, and upload checker; no page JavaScript errors.
+- No database or migration changes from v1.0.1.
+
+2026-12-30 — v1.0.4 mobile image preview correction
+- Restored the user's preferred v1.0.2 layout (desktop side by side; mobile
+  stacked) rather than the v1.0.3 vertical desktop redesign.
+- Selector now paints a small preview canvas from the same decoded bitmap
+  used by compression, outside the file input label. Fallback image rendering
+  is supplied. Versioned script URL avoids an old cached JavaScript asset.
+- Default production build passed using local SQLite for verification only.
+- Automated browser tests used desktop Chromium, Chromium with a real mobile
+  Pixel 7 device profile, and headless WebKit with iPhone 13 device profile.
+  Actual file-picker events selected a synthetic JPEG at the initial mobile
+  viewport; canvas measured nonblank, visible pixels before Compress.
+- Both mobile profiles produced a file below 50 KB (48,285 bytes Chromium,
+  48,260 bytes WebKit) and displayed results. Replacement, removal, sample,
+  invalid image, checker and responsive layout passed; no page JS errors.
+- Physical handset, deployed URL and browser cache state remain unverified.
+  No database or schema changes.
+
+2026-12-30 — v1.1.0 SEO editor
+- New Content and SEO tabs, editable/auto-generated slug, focus topic, custom
+  meta title/description, live 0–100 checklist and illustrative search preview.
+- Generated PostgreSQL migration adds four nullable/defaulted fields to posts
+  and their version table; no existing columns or records are dropped.
+- Actual local PostgreSQL 19 test: initialized v1.0.4, seeded its admin and
+  guides, saved existing SEO values, ran the new default production build.
+  All original post IDs, titles, slugs, summaries, SEO values, version counts
+  and administrator account were preserved; migration recorded once.
+- TypeScript and production Next.js build passed. Pure SEO checklist tests passed.
+- Chromium tested authenticated real Payload Create New form: URL slug generated
+  from title; live score changed 0 -> 55 -> 80 while editing; focus keyword,
+  title/description, preview and sidebar worked. Saved draft remained private;
+  reopening retained fields. Published via real admin UI.
+- Local authenticated/public API and HTML confirmed persisted custom metadata,
+  publication timestamp, private focus keyword, canonical and Article JSON-LD.
+  Synthetic final HTTPS origin test confirmed correct sitemap and robots tags,
+  including exclusion of a published noindex post.
+- No changes to compressor/checker code or layout from v1.0.4.
+- Production Hostinger/Supabase and real S3 media still require the owner's
+  redeploy and live check. The new migration was tested locally, not against
+  the owner's actual database. Back up actual database and media first.
+
+2026-12-30 — v1.1.1 cover image upload & selection
+- Production build and typecheck passed using local PostgreSQL 19. No new
+  migration or change to existing database schema and content fields.
+- The v1.1.0 native Payload cover drawer did upload and return a valid media
+  record against a local signed-request S3 mock. Live Hostinger issue could
+  not be reproduced without the owner's real storage configuration.
+- v1.1.1 direct PC image chooser, local preview, alt text, Upload & select
+  cover, selected-cover preview, removal, searchable existing Media picker
+  and re-selection passed actual browser interaction checks.
+- Private S3-compatible test endpoint deliberately rejects optional checksum
+  headers. Old SDK request sent them; new requests did not. Original and
+  generated card thumbnail were uploaded and retrieved through same-origin
+  Payload file URLs.
+- Simulated AccessDenied storage response produced clear visible feedback and
+  released the loading state; previously selected cover stayed linked.
+- Published a local test post from the actual editor and verified cover
+  relation, public media image and Open Graph image markup.
+- Storage request timeouts/retries and browser cancellation are bounded.
+  Cover and media limit 8 MB; proxy may impose a lower limit.
+- Owner's actual Supabase credentials, bucket, quota, live domain and Hostinger
+  deployment not verified. If upload still fails, obtain redacted Runtime logs.

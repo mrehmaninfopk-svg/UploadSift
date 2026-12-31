@@ -1,0 +1,53 @@
+{
+  "name": "uploadsift",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.3 <25"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "node scripts/init.mjs && next build --webpack",
+    "start": "node scripts/start.mjs",
+    "typecheck": "tsc --noEmit",
+    "payload": "payload",
+    "db:migrate": "payload migrate",
+    "db:status": "payload migrate:status",
+    "seed": "node --import tsx scripts/bootstrap.ts",
+    "build:hostinger": "npm run build",
+    "test:local": "node --import tsx scripts/qa-local.ts",
+    "test:seo": "node --import tsx scripts/qa-seo.ts"
+  },
+  "dependencies": {
+    "@next/env": "16.5.3",
+    "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/db-sqlite": "3.97.0",
+    "@payloadcms/email-nodemailer": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/richtext-lexical": "3.97.0",
+    "@payloadcms/storage-s3": "3.97.0",
+    "graphql": "^16.11.0",
+    "next": "16.5.3",
+    "payload": "3.97.0",
+    "pg": "8.20.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sharp": "0.35.6",
+    "tsx": "^4.20.0",
+    "@payloadcms/ui": "3.97.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "happy-dom": "21.0.4",
+    "dompurify": "3.5.2",
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
+  }
+}

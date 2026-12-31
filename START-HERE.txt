@@ -1,0 +1,119 @@
+UPLOADSIFT v1.1.1 • HOSTINGER + SEO ADMIN (Rehman ke liye)
+==================================================
+Ye poori Next.js + Payload CMS project ZIP hai, WordPress plugin nahin.
+Isko Hostinger mein Node.js Web App ke taur par upload karna hai.
+Pehle temporary domain par test karna hai, final domain claim/connection ke baad indexing ON.
+
+
+EXISTING SITE UPGRADE (v1.0.4 ya v1.1.0 se v1.1.1):
+- Purana CMS/website chal raha ho to neeche initial setup dobara NAHI karna.
+- Supabase database ka backup aur storage media ka alag backup rakho.
+- Hostinger > existing website > Redeploy > Upload new files > latest v1.1.1 ZIP.
+- Build command npm run build; package manager npm; output .next, Node 24.x.
+- Existing DATABASE_URL, S3 settings, PAYLOAD_SECRET, SITE_URL aur baaki settings same.
+- Build nayi SEO fields ke liye additive migration khud run karega. Existing posts,
+  slugs, SEO data aur admin account ko reset ya delete nahi karta.
+- Agar v1.1.0 already installed hai, v1.1.1 mein nayi DB migration nahi hai.
+- Deploy ke baad /admin > Posts > Create New; Content aur SEO tabs check karo.
+- Old post khol kar title/slug/content preserve honay ka test karo; pehle draft
+  bana kar publish test karo. Agar deploy failed, logs se masla check karo, DB reset mat karna.
+
+
+1) Supabase (tumhara apna account)
+   - supabase.com/dashboard par ek NEW dedicated project banao, name UploadSift.
+   - Database password apne password manager mein save karo. Kisi chat mein share mat karna.
+   - Project ready hone par Connect > Session pooler (5432) > URI copy karo.
+   - URI mein [YOUR-PASSWORD] ki jagah apna database password (URL-encoded if needed).
+   - Storage > New bucket: uploadsift-media. Keep it PRIVATE.
+   - Storage settings > S3 configuration: enable S3 and create access key.
+     Save Access Key ID, Secret Access Key, S3 endpoint and region, as shown.
+     Ye server credentials hain, public project key nahin.
+   - Database backup aur storage file backup alag hain. Dono save karna.
+   Reference: https://supabase.com/docs/guides/database/connecting-to-postgres
+   Reference: https://supabase.com/docs/guides/storage/s3/authentication
+
+2) Hostinger hPanel > Websites > Add website > Web app / Node.js
+   - Pehle temporary domain choose karo agar available hai.
+   - Is ZIP ko upload karo (ZIP root mein package.json hai; extract karne ki zaroorat nahi).
+   - Framework: Next.js. Node.js: 24.x (minimum patch 24.22.3).
+   - Package manager: npm. Build command: npm run build
+   - Output directory: .next (if asked). Start command: npm start (if asked).
+   - Default npm run build automatically initializes the database before Next.js builds.
+   - If updating an existing deployment, upload this updated ZIP via Redeploy > Upload new files. Keep existing env variables.
+   - Environment variables add karo BEFORE deploy. See STEP 3.
+   Reference: https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/
+
+3) Environment variables (yahan real values apne hPanel mein enter karo)
+   DATABASE_URL       = Supabase session pooler connection URI (TLS/SSL enabled)
+   PAYLOAD_SECRET      = unique random secret at least 32 characters (password manager generator)
+   SITE_URL            = https://YOUR-TEMP-DOMAIN (later https://uploadsift.store IF claimed)
+   SITE_BRAND          = UploadSift
+   SITE_INDEXABLE      = false
+   ADMIN_EMAIL         = your own admin email
+   ADMIN_PASSWORD      = unique strong 16+ character password; not your email password
+   S3_BUCKET           = uploadsift-media
+   S3_ENDPOINT         = exact endpoint from Supabase
+   S3_REGION           = exact region from Supabase
+   S3_ACCESS_KEY_ID     = copied S3 access key ID
+   S3_SECRET_ACCESS_KEY = copied S3 secret
+   Optional for real password recovery:
+   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM (from your mailbox provider)
+   Do not share any actual secrets. Do not include them in ZIP or GitHub.
+
+4) Click Deploy, wait for build + startup success.
+   On successful initial migration, starter posts and KB presets are created.
+   Visit temporary URL /admin and sign in with ADMIN_EMAIL / ADMIN_PASSWORD.
+   Open Site Settings, set a real public support email and optionally brand/tagline.
+   Remove ADMIN_PASSWORD from Hostinger environment after first successful login.
+   Do NOT change PAYLOAD_SECRET arbitrarily.
+
+5) Must-pass TEST before connecting final domain
+   - Image Compressor > select sample photo > choose 50 KB/Compress.
+   - Upload Checker > select sample photo > choose FPSC example > Check.
+   - Admin > Posts > Create New. Add title, slug (lowercase-hyphens), summary and content.
+   - Add a cover image in Media, alt text, then save as Draft. Verify it is not public.
+   - Click Publish. Open a separate incognito browser; Guides should show the post + image.
+   - Redeploy unchanged package and confirm post + image remain accessible.
+   - Export a database backup and media objects independently. Test restore in a separate
+     non-production project before relying on backups. See DEVELOPER-README.md.
+   - If any test fails, do not claim launch is finished. Copy the build/runtime error
+     without secrets and ask for help; don't purchase upgrades just to troubleshoot.
+
+6) Public launch
+   - Preferred candidate: uploadsift.store (registry lookup returned no registration on
+     2026-12-29; Hostinger must confirm free/available + renewal price before claim).
+   - When domain is registered and staging works, use Hostinger dashboard to connect it.
+   - SITE_URL = https://YOUR-ACTUAL-DOMAIN (no final slash).
+   - Verify HTTPS, www vs non-www redirect, real support email and privacy/terms.
+   - ONLY THEN set SITE_INDEXABLE=true and redeploy. Sitemap will include real public URLs.
+   - Search Console: verify site ownership and submit /sitemap.xml.
+   - AdSense: not auto-approved. Review policies, privacy/consent and content first.
+   - Leave Ads OFF until account is approved and consent/ad placement are properly set up.
+
+DAILY BLOG / SEO WORKFLOW (no coding):
+1. /admin > Posts > Create New > Content: post title, summary, real author if
+   applicable, cover image with alt text, aur useful article likho.
+   COVER IMAGE: Content tab > Upload cover image from PC > file choose karo.
+   JPG/PNG/WebP, 8 MB max (web ke liye 500 KB ya kam achha rahega).
+   Alt text mein asli picture ka short description likho > Upload & select cover.
+   Selected cover ka preview show hoga. Existing file ke liye Choose existing
+   cover > filename search > image click. Remove cover se post ka link remove
+   hota hai, Media library se actual file delete nahi hoti.
+   Agar storage down hai, clear error aayega. Check Media before retry. Hostinger
+   Runtime logs ka redacted error dekho; Supabase S3 credentials aur endpoint
+   exact dashboard se match karo. SITE_URL actual current HTTPS domain ho.
+   Supabase bucket private hi rakho; DB/keys reset na karo bina asal error ke.
+2. URL slug side mein title se generate hota hai. Manual edit bhi kar sakte ho.
+   Published post ka slug casually change na karo (purana URL break ho sakta hai).
+3. SEO tab: focus keyword, meta title, unique meta description. Example focus phrase: compress an image to 50 KB. Use naturally in title/intro. Live Google-style
+   preview, title/description character counts, 0–100 checklist score aur suggestions.
+4. Content mein H2/H3 headings, helpful internal links aur authentic sources use karo.
+   Score sirf editorial guide hai, Google ranking/traffic ki guarantee nahi.
+   Search engines title/description rewrite kar sakte hain; word-count quota nahi.
+5. Noindex normally OFF rakho. Draft private hai; noindex published post ko private
+   nahi banata. Site-wide SITE_INDEXABLE=false ho to indexing phir bhi band rahegi.
+6. Save Draft > preview/verify; jab final ho Publish changes. Public Guides mein
+   post check karo. Canonical, social metadata, Article schema aur sitemap automatic.
+
+New KB presets: admin > Presets > Create New > set label/max KB/order/Enabled.
+New tool engine: another developer can add a module; see DEVELOPER-README.md.
