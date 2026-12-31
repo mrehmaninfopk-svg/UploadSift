@@ -1,0 +1,2 @@
+import type {GlobalConfig} from 'payload'
+export const Settings:GlobalConfig={slug:'site-settings',access:{read:()=>true,update:({req})=>Boolean(req.user)},fields:[{name:'brand',type:'text',admin:{description:'Public website name. Blank uses SITE_BRAND.'}},{name:'tagline',type:'text',defaultValue:'Files that fit the first time.'},{name:'contactEmail',type:'email',admin:{description:'Public support email. Only enter an address you want visitors to see.'}}]}

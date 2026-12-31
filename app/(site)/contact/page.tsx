@@ -1,0 +1,3 @@
+import {metadata,settings} from '@/lib/site'
+export const generateMetadata=()=>metadata('Contact','Contact the website operator with feedback about the tools or guides.','/contact/')
+export default async function Page(){const s=await settings();return <div className="wrap article section"><h1>Contact</h1><p>Have a suggestion about a tool or a correction to a guide? Please tell us which page and what you noticed. Do not send sensitive documents.</p>{s.contactEmail?<p>Email: <a href={'mailto:'+s.contactEmail}>{s.contactEmail}</a></p>:<div className="notice">A public support address is pending setup. This website is not ready for public launch.</div>}</div>}

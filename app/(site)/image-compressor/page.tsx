@@ -1,0 +1,4 @@
+import {ToolView} from '@/components/ToolView'
+import {metadata,settings} from '@/lib/site'
+export const generateMetadata=()=>metadata('Compress Image to KB — Free Photo Compressor','Compress JPG, PNG or WebP photos to 20KB, 30KB, 50KB, 100KB or a custom maximum with a live preview.','/image-compressor/')
+export default async function Page(){const s=await settings();const data={'@context':'https://schema.org','@type':'SoftwareApplication',name:s.brand+' Image Compressor',description:'Compress an image to a maximum file size with optional dimensions.',applicationCategory:'UtilitiesApplication',operatingSystem:'Modern web browser',offers:{'@type':'Offer',price:0,priceCurrency:'USD'}};return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data).replace(/</g,'\\u003c')}}/><ToolView tool="compress"/></>}

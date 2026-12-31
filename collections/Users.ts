@@ -1,0 +1,2 @@
+import type { CollectionConfig } from 'payload'
+export const Users: CollectionConfig = {slug:'users',auth:{maxLoginAttempts:5,lockTime:15*60*1000,cookies:{secure:process.env.SITE_URL?.startsWith('https://')||false,sameSite:'Lax'}},admin:{useAsTitle:'email'},access:{read:({req})=>Boolean(req.user),create:({req})=>Boolean(req.user),update:({req})=>Boolean(req.user),delete:({req})=>Boolean(req.user)},fields:[]}

@@ -1,0 +1,1 @@
+export default function NotFound(){return <div className="wrap article section"><h1>Page not found</h1><p>This page does not exist or has not been published.</p><a className="btn" href="/">Back to home</a></div>}

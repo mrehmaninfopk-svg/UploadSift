@@ -1,0 +1,4 @@
+import Script from 'next/script'
+import fragments from '@/lib/fragments.json'
+import {cms,esc,settings} from '@/lib/site'
+export async function ToolView({tool}:{tool:'compress'|'checker'}){const s=await settings();let html=fragments[tool].replaceAll('{{BRAND}}',()=>esc(s.brand));if(tool==='compress'){const p=await cms();const presets=(await p.find({collection:'presets',overrideAccess:false,where:{enabled:{equals:true}},sort:'sort',limit:50})).docs; if(presets.length){const buttons=presets.map(p=>'<button class="preset '+(p.maxKB===50?'active':'')+'" type="button" data-kb="'+Number(p.maxKB)+'">'+esc(p.label)+'</button>').join('');html=html.replace(/(<div class="presets">).*?(<\/div>)/s,(_match,start,end)=>start+buttons+end)}}return <><div data-release="1.0.4" data-tool={tool==='checker'?'check':'compress'} dangerouslySetInnerHTML={{__html:html}}/><Script src="/assets/tools-v1.0.4.js" strategy="afterInteractive"/></>}

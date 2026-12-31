@@ -1,0 +1,2 @@
+import type { CollectionConfig } from 'payload'
+export const Media:CollectionConfig={slug:'media',access:{read:()=>true,create:({req})=>Boolean(req.user),update:({req})=>Boolean(req.user),delete:({req})=>Boolean(req.user)},upload:{staticDir:'media',mimeTypes:['image/jpeg','image/png','image/webp'],imageSizes:[{name:'card',width:800,height:450,position:'centre'}]},fields:[{name:'alt',type:'text',required:true}]}
